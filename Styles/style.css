@@ -1,0 +1,194 @@
+/* ============================= */
+/* 1. ESTILOS BASE Y TIPOGRAFÍA  */
+/* ============================= */
+
+:root {
+  --color-primary: #007bff; /* Azul vibrante */
+  --color-secondary: #6c757d; /* Gris secundario */
+  --color-background: #f8f9fa; /* Fondo claro */
+  --color-text: #343a40; /* Texto oscuro */
+  --color-light: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Limpieza de lista para la navegación lateral */
+aside ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* ================================== */
+/* 2. FLEXBOX: ENCABEZADO Y NAVEGACIÓN */
+/* ================================== */
+
+header {
+  /* 1. Usamos FLEXBOX para alinear el título y la navegación */
+  display: flex;
+  justify-content: space-between; /* Separa los elementos al máximo */
+  align-items: center; /* Centra verticalmente */
+
+  padding: 20px 40px;
+  background-color: var(--color-light);
+  border-bottom: 3px solid var(--color-primary);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 2em;
+}
+
+nav a {
+  margin-left: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  padding: 5px 10px;
+  border-radius: 50px;
+  transition: background-color 0.3s;
+}
+
+nav a:hover {
+  background-color: var(--color-primary);
+  color: var(--color-light);
+  text-decoration: none;
+}
+
+/* ======================================= */
+/* 3. GRID: LAYOUT PRINCIPAL (ASIDE + MAIN) */
+/* ======================================= */
+
+/* El <div> que envuelve <aside> y <main> será nuestro contenedor Grid */
+body > div {
+  /* 1. Habilitamos Grid */
+  display: grid;
+
+  /* 2. Definimos las columnas (Sidebar y Contenido) */
+  /* Columna 1: Fija en 250px (Sidebar) */
+  /* Columna 2: Ocupa el espacio restante (Main Content) */
+  grid-template-columns: 250px 1fr;
+
+  gap: 30px; /* Espacio entre las columnas */
+  max-width: 1200px;
+  margin: 30px auto; /* Centrar el contenedor principal */
+  padding: 0 20px;
+}
+
+main {
+  padding-right: 20px; /* Espacio para el contenido */
+}
+
+/* Estilo de la barra lateral */
+aside {
+  padding: 20px;
+  background-color: #343a40;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+aside h2 {
+  color: var(--color-primary);
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+aside a {
+  display: block; /* Para que cada enlace ocupe su propia línea */
+  padding: 20px 70px;
+}
+
+/* ========================= */
+/* 4. ESTILOS DE ARTÍCULOS   */
+/* ========================= */
+
+article {
+  background-color: var(--color-light);
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  border-left: 5px solid var(--color-primary);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+article h2 {
+  color: var(--color-text);
+  margin-top: 0;
+}
+
+/* ============================= */
+/* 5. PIE DE PÁGINA (FOOTER)     */
+/* ============================= */
+
+footer {
+  background-color: var(--color-secondary);
+  color: var(--color-light);
+  padding: 15px;
+  text-align: center;
+  margin-top: 450px;
+  bottom: 0;
+}
+
+/* =========================== */
+/* 6. RESPONSIVE CON GRID Y FLEX */
+/* =========================== */
+
+@media (max-width: 900px) {
+  /* En pantallas pequeñas, cambiamos el Grid a una sola columna */
+  body > div {
+    grid-template-columns: 1fr; /* Sidebar y Main se apilan */
+    gap: 0; /* Quitamos el espacio lateral */
+  }
+
+  /* El aside ahora se mostrará primero y ocupará todo el ancho */
+  aside {
+    margin-bottom: 20px;
+    border-radius: 0 0 8px 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* En pantallas de móvil, ajustamos el header con Flexbox */
+  header {
+    flex-direction: column; /* Apilamos el título y la navegación */
+    padding: 15px 20px;
+  }
+
+  header h1 {
+    margin-bottom: 10px;
+  }
+
+  nav {
+    /* Usamos Flexbox para centrar los enlaces de la navegación */
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que los enlaces salten de línea */
+  }
+
+  nav a {
+    margin: 5px 10px;
+  }
+}
